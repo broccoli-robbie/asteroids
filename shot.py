@@ -1,6 +1,7 @@
 import pygame
-from constants import *
-from circleshape import *
+from constants import SHOT_RADIUS
+from circleshape import CircleShape
+
 
 class Shot(CircleShape):
     def __init__(self, x, y):
@@ -8,7 +9,7 @@ class Shot(CircleShape):
         self.rotation = 0
 
     def draw(self, screen):
-        pygame.draw.circle(screen, 'white', self.position, self.radius, 2)
+        pygame.draw.circle(screen, "white", self.position, self.radius, 2)
 
     def update(self, dt):
-        self.position +=self.velocity * dt
+        self.position += self.velocity * dt

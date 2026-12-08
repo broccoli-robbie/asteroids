@@ -1,9 +1,10 @@
 import pygame
 import sys
-from constants import *
-from player import *
-from asteroid import *
-from asteroidfield import *
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+from shot import Shot
 
 updatables = pygame.sprite.Group()
 drawables = pygame.sprite.Group()
@@ -15,6 +16,7 @@ AsteroidField.containers = updatables
 Shot.containers = (updatables, drawables, shots)
 
 asteroid_field = AsteroidField()
+
 
 def main():
     pygame.init()
@@ -42,6 +44,7 @@ def main():
                 sys.exit("Game Over!")
         pygame.display.flip()
         dt = fps.tick(60) / 1000
+
 
 if __name__ == "__main__":
     main()
