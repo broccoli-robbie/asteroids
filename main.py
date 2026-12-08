@@ -6,43 +6,51 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
 
-updatables = pygame.sprite.Group()
-drawables = pygame.sprite.Group()
-asteroids = pygame.sprite.Group()
-shots = pygame.sprite.Group()
-Player.containers = (updatables, drawables)
-Asteroid.containers = (updatables, drawables, asteroids)
-AsteroidField.containers = updatables
-Shot.containers = (updatables, drawables, shots)
 
-asteroid_field = AsteroidField()
-
-
-def main():
+def main() -> None:
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     fps = pygame.time.Clock()
-    dt = 0
+
+    updatables: pygame.sprite.Group = pygame.sprite.Group()
+    drawables: pygame.sprite.Group = pygame.sprite.Group()
+    asteroids: pygame.sprite.Group = pygame.sprite.Group()
+    shots: pygame.sprite.Group = pygame.sprite.Group()
+
+    Shot.containers = (updatables, drawables, shots)
+    Asteroid.containers = (updatables, drawables, asteroids)
+    AsteroidField.containers = updatables
+    asteroid_field = AsteroidField()
+
+    Player.containers = (updatables, drawables)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
+    dt = 0.0
 
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
 
-        screen.fill("black")
-        player.draw(screen)
-        for drawable in drawables:
-            drawable.draw(screen)
         updatables.update(dt)
+
+        player.draw(screen)
+
         for asteroid in asteroids:
-            for shot in shots:
-                if asteroid.collision(shot):
-                    asteroid.split()
-                    shot.kill()
             if asteroid.collision(player):
                 sys.exit("Game Over!")
+            for shot in shots:
+                if asteroid.collision(shot):
+                    shot.kill()
+                    asteroid.split()
+
+        screen.fill("black")
+
+        for drawable in drawables:
+            drawable.draw(screen)
+
         pygame.display.flip()
+
         dt = fps.tick(60) / 1000
 
 
